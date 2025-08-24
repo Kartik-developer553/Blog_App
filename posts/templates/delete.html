@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Confirmation</title>
+    {% load static %} <link rel="stylesheet" href="{% static "dict\output.css"%}">
+  </head>
+  <body>
+    <div class="flex justify-center items-center min-h-screen">
+      <div class="flex flex-col justify-between items-center gap-4">
+        <h2 class="text-xl text-red-600">
+          Are you sure you want to delete "{{ post.post_title }}"?
+        </h2>
+        <form method="post">
+          {% csrf_token %}
+          <div class="flex gap-3 items-center">
+            <button type="submit" class=" bg-slate-400 px-2 py-1 cursor-pointer  rounded-lg text-white hover:bg-slate-700 transition duration-200">Yes,delete</button>
+            <a href="{% url 'single_post' pk=post.id %}" class=" bg-slate-400 px-2 py-1 cursor-pointer  rounded-lg text-white hover:bg-slate-700 transition duration-200">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

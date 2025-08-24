@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'dict/output.css' %}">
+  </head>
+  <body>
+    <header class="flex items-center shadow justify-evenly p-3 bg-gray-300">
+      <div class="flex items-center gap-5">
+        <a href="{% url "allpost" %}"><strong class="text-xl">A Blog</strong></a>
+        <a href="{% url "create-post" %}"><button type="button" class=" bg-slate-400 px-2 py-1 cursor-pointer  rounded-lg text-white hover:bg-slate-700 transition duration-200">Create New</button></a>
+      </div>
+
+      <div class="flex w-1/2 items-center justify-around gap-5">
+        {% for category in categories%}
+        <a href="{% url "postbycategory" category=category.name %}" class="cursor-pointer transition-all duration-200
+              {% if request.resolver_match.kwargs.category == category.name %}
+                underline underline-offset-8 text-black
+              {% else %}
+                text-gray-500 hover:text-black
+              {% endif %}">
+              <p>{{category.name}}</p></a>
+        {% endfor %}
+      </div>
+
+      <div class="flex items-center gap-3">
+        <form action="{{search_action}}" class="flex gap-2">
+          <input type="text" placeholder="search" name="query"  class="px-2 py-1 rounded-xl  border border-gray-500 outline-none  focus:ring-1 focus:ring-slate-400 transition-all duration-200">
+          <button class="bg-slate-400 px-2 py-1 cursor-pointer  rounded-lg text-white hover:bg-slate-700 transition duration-200">Search</button>
+        </form>
+        {% if user.is_authenticated %}
+        <p>{{user.username}}</p>
+        <a href="{% url "logout" %}">
+          <button class=" bg-slate-400 px-2 py-1  rounded-lg text-white hover:bg-slate-700 transition duration-200 cursor-pointer">Logout</button>
+        </a>
+        {% else %}
+        <a href={% url "registration" %}>
+          <button class=" bg-slate-400 px-2 py-1  rounded-lg text-white hover:bg-slate-700 transition duration-200 cursor-pointer">Register</button>
+        </a>
+        <a href={% url "login" %}>
+          <button class=" bg-slate-400 px-2 py-1  rounded-lg text-white hover:bg-slate-700 transition duration-200 cursor-pointer">Login</button>
+        </a>
+        {% endif %}
+      </div>
+    </header>
+    <main class="min-h-screen p-5">
+      {% block body %} {% endblock body %}
+    </main>
+    <footer class="bg-black text-white p-3">This is the footer</footer>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}
+Single Post
+{% endblock title %}
+{% block body %}
+<div class="flex flex-col gap-5 justify-center items-center">
+    <p class="text-gray-500">{{post.post_created|date}}</p>
+    <h1 class="text-2xl text-black font-bold">{{post.post_title | title}}</h1>
+    <p>{{post.post_description}}</p>
+    <div class="flex items-center justify-between gap-3 w-full">
+        <p class="text-gray-500 font-semibold"> Category : {{post.post_category}}</p>
+        <div>
+            <a href="{% url "deletpost" pk=post.id %}">
+                <button type="button" class="bg-red-800 text-white rounded-md hover:bg-red-900 transition-all duration-200 px-5 py-1">
+                Delete 
+                </button>
+            </a>
+            <a href="{% url "updatepost" pk=post.id %}">
+                <button type="button" class="bg-blue-800 text-white rounded-md hover:bg-blue-900 transition-all duration-200 px-5 py-1">
+                    Update 
+                </button>
+            </a>
+        </div>
+    </div>
+    <div class="flex  items-center justify-between w-full">
+        <div class="flex flex-col gap-3">
+            {% if post.comments.all|length%}
+            <h1 class="text-xl font-semibold text-gray-400">Comments : </h1>
+            {% for comment in post.comments.all  %}
+            <div>
+                <p class="text-lg">{{comment.text}}</p>
+                <p class="text-sm font-light">Author : {{comment.author.username}}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <h1 class="text-xl font-semibold text-gray-400">No Comments </h1>
+            {% endif %}
+        </div>
+        <form action="" method="POST">
+            {% csrf_token %}
+        {% for fields in form  %}
+        <div class="flex gap-3 flex-col">
+            {% for fields in form  %}
+            <p class="text-md font-semibold text-gray-400">{{fields.label_tag}}</p>
+            {{fields}}
+            {% for error in fields.error  %}
+            <p class="text-sm text-red-600">{{error}}</p>
+            {% endfor %}
+            {% endfor %}
+            <button type="submit" class="bg-slate-300 border border-gray-200 px-4 py-1 w-fit hover:bg-slate-500 transition-all duration-200 hover:text-white rounded-xl ">Submit</button>
+        </div>
+        {% endfor %}
+        </form>
+    </div>
+    <div class="flex justify-center items-center">
+        <a href={% url "allpost" %} class="bg-slate-300 border border-gray-200 px-4 py-1 w-fit hover:bg-slate-500 transition-all duration-200 hover:text-white rounded-xl ">Show All post</a>
+    </div>
+</div>
+{% endblock body %}

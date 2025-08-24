@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+  </head>
+  <body>
+    <h1>Enter details</h1>
+    <form action="" method="POST">
+      {% csrf_token %}
+      {% comment %} <div>{{form.title.label_tag}} {{form.title}} {{form.title.errors}}</div>
+      <div>
+        {{form.description.label_tag}}
+        {{form.description}}
+      </div>
+      <div>   instead of writing the fields manually we can also use the loops for rendering the fielda nd their related data 
+        {{form.category.label_tag}}
+        {{form.category}}
+      </div> {% endcomment %}
+      {% for field in form  %}
+      <div>
+        {{field.label_tag}} {{field}} {{field.errors}}
+      </div>
+      {% endfor %}
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>
